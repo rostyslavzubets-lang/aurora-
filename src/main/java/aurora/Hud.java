@@ -68,7 +68,7 @@ public class Hud {
         String s = null;
         switch (name) {
             case "Watermark" -> {
-                String me = p.getGameProfile().getName();
+                String me = Aurora.config.on("Streamer mode") ? "Player" : p.getGameProfile().getName();
                 String all = me + "   " + ping + "   " + mc.getFps() + " FPS";
                 card(g, m, x, y, f.width(all) + 34, 17);
                 text(g, "✦", x + 8, y + 5, accent());
@@ -84,6 +84,14 @@ public class Hud {
                     text(g, i == 0 ? "Menu" : "Zoom", x + 7, y + 20 + i * 12, GRAY);
                     text(g, k, x + 83 - f.width(k), y + 20 + i * 12, WHITE);
                 }
+                return;
+            }
+            case "Friends", "Marks" -> {
+                List<String> rows = Extra.lines(name);
+                if (rows.isEmpty() && !editing) return;
+                card(g, m, x, y, 140, 20 + rows.size() * 11);
+                text(g, name, x + 8, y + 6, accent());
+                for (int i = 0; i < rows.size(); i++) text(g, rows.get(i), x + 8, y + 18 + i * 11, WHITE);
                 return;
             }
             case "Effects" -> {
@@ -162,7 +170,7 @@ public class Hud {
             }
             case "FPS" -> s = "FPS: " + mc.getFps();
             case "Ping" -> s = "Ping: " + ping;
-            case "Coords" -> s = "XYZ: " + p.blockPosition().getX() + " " + p.blockPosition().getY() + " " + p.blockPosition().getZ();
+            case "Coords" -> s = Aurora.config.on("Streamer mode") ? "XYZ: скрыто" : "XYZ: " + p.blockPosition().getX() + " " + p.blockPosition().getY() + " " + p.blockPosition().getZ();
             case "Direction" -> s = "Dir: " + p.getDirection().getName();
             case "Speed" -> s = String.format("Speed: %.1f b/s", Math.hypot(p.getX() - p.xo, p.getZ() - p.zo) * 20);
             case "Clock" -> s = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm"));

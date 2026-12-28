@@ -52,6 +52,8 @@ public class Aurora {
         FMLJavaModLoadingContext.get().getModEventBus().addListener((RegisterKeyMappingsEvent e) -> {
             e.register(menu);
             e.register(zoom);
+            e.register(Extra.mark);
+            e.register(Extra.unmark);
         });
         var bus = MinecraftForge.EVENT_BUS;
         bus.addListener(this::onHud);
@@ -63,6 +65,7 @@ public class Aurora {
         bus.addListener(this::onFov);
         bus.addListener(this::onMouse);
         bus.addListener(this::onScreen);
+        Extra.register();
     }
 
     static int cps(ArrayDeque<Long> q) {
@@ -95,6 +98,7 @@ public class Aurora {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui || mc.screen instanceof MenuScreen) return;
         var g = e.getGuiGraphics();
+        Extra.overlay(g);
         Hud.draw(g, mc, false);
         if (!mc.options.getCameraType().isFirstPerson()) return;
         int x = g.guiWidth() / 2, y = g.guiHeight() / 2, c = Hud.accent();
@@ -169,7 +173,7 @@ public class Aurora {
                 .color((rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f, a).endVertex();
     }
 
-    private static void ring(BufferBuilder b, Matrix4f m, Vec3 c, double r0, double r1, double y1, float a0, float a1) {
+    static void ring(BufferBuilder b, Matrix4f m, Vec3 c, double r0, double r1, double y1, float a0, float a1) {
         int rgb = Hud.accent();
         for (int i = 0; i < 72; i++) {
             double s = Math.PI * 2 * i / 72, t = Math.PI * 2 * (i + 1) / 72;
@@ -224,6 +228,8 @@ public class Aurora {
             Vec3 pos = mc.player.getPosition(e.getPartialTick()).add(0, mc.player.getBbHeight() + 0.45, 0);
             ring(b, m, pos, config.get("Nimbus", "Size") * 0.7, config.get("Nimbus", "Size"), 0, 1f, 1f);
         }
+
+        Extra.world(b, m, e.getPartialTick());
 
         Vec3 prev = null;
         int i = 0, rgb = Hud.accent();

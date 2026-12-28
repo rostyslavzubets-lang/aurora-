@@ -10,7 +10,7 @@ import java.util.List;
 public class MenuScreen extends Screen {
     private static final int R = 40, H = 180;
     private static final String[] TABS = {"Visuals", "HUD", "Utilities", "Color"};
-    private static final List<String> UTIL = Arrays.asList("Sprint", "Auto Respawn", "Zoom (C)", "Hit sound");
+    private static final List<String> UTIL = Arrays.asList("Sprint", "Auto Respawn", "Zoom (C)", "Hit sound", "Streamer mode");
     private static int tab;
     private int scroll;
     private boolean moving, picking;

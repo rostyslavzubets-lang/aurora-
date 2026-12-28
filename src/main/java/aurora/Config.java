@@ -22,7 +22,8 @@ public class Config {
             {"Zoom (C)", "Power", "2", "10", "4"}, {"Trail", "Length", "5", "60", "20"},
             {"Hit particles", "Count", "4", "40", "14"}, {"Snow", "Amount", "1", "10", "3"},
             {"Night sky", "Time", "0", "24000", "18000"}, {"Nimbus", "Size", "0.2", "0.8", "0.4"},
-            {"China hat", "Size", "0.3", "1.2", "0.6"}, {"Hit sound", "Volume", "0.1", "1", "0.5"}};
+            {"China hat", "Size", "0.3", "1.2", "0.6"}, {"Hit sound", "Volume", "0.1", "1", "0.5"},
+            {"Custom fog", "Distance", "0.2", "1", "1"}};
 
     float get(String name, String label) {
         for (String[] s : SETTINGS)
@@ -31,15 +32,18 @@ public class Config {
         return 0;
     }
 
+    public java.util.ArrayList<String> friends = new java.util.ArrayList<>(), marks = new java.util.ArrayList<>();
+    public String death;
     public float hue = 0.7f, sat = 0.6f;
 
     static final String[] HUD = {"Watermark", "FPS", "Ping", "Coords", "Direction", "Speed", "Clock", "Session",
             "Biome", "Memory", "CPS", "Keys", "Mouse", "Armor", "Held item", "Health", "Effects", "Target", "Array list",
-            "Saturation", "Totems", "Cooldowns", "Keybinds"};
+            "Saturation", "Totems", "Cooldowns", "Keybinds", "Friends", "Marks"};
     static final String[] VISUAL = {"Crosshair", "Jump circles", "Hit particles", "Trail", "Target circle",
             "Hit marker", "Block outline", "China hat", "Zoom (C)", "Rainbow",
-            "Sprint", "Auto Respawn", "Fullbright", "Night sky", "Nimbus", "Snow", "Hit sound", "Main menu"};
-    private static final String START = "|Watermark|Keybinds|Coords|Keys|Armor|Effects|Target|Crosshair|Jump circles|Hit particles|Target circle|Hit marker|Zoom (C)|Main menu|";
+            "Sprint", "Auto Respawn", "Fullbright", "Night sky", "Nimbus", "Snow", "Hit sound", "Main menu",
+            "Hit color", "Hit bubble", "Target orbits", "Custom fog", "Self name tag", "Aur badge", "Cherry petals", "Streamer mode", "Loading screen"};
+    private static final String START = "|Watermark|Keybinds|Coords|Keys|Armor|Effects|Target|Crosshair|Jump circles|Hit particles|Target circle|Hit marker|Zoom (C)|Main menu|Loading screen|";
 
     private static Path file() { return FMLPaths.CONFIGDIR.get().resolve("aurora3.json"); }
 
